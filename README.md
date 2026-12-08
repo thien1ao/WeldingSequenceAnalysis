@@ -1,4 +1,4 @@
-![Industrial Welding Machine](Images/welding.jpg width="100%")
+<img src="Images/welding.jpg" alt="Industrial Welding Machine" width="100%">
 
 # Welding Sequence Analysis
 
