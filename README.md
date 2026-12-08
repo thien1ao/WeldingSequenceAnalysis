@@ -1,4 +1,4 @@
-![Industrial Welding Machine](Images/welding.jpg width="100%)
+![Industrial Welding Machine](Images/welding.jpg width="100%")
 
 # Welding Sequence Analysis
 
