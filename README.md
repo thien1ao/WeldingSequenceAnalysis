@@ -38,3 +38,11 @@ Since the weight initialisation is random, 5 models with different seeds were tr
 
 ## Training and Validation Loss
 ![Industrial Welding Machine](assets/ae_training.png)
+
+## Results
+![Industrial Welding Machine](assets/results.png)
+
+
+
+
+
