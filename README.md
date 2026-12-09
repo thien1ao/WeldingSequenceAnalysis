@@ -1,6 +1,5 @@
 <p align="center">
   <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="100%"><br>
-  <em>Source: <a href="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhowtorobot.com%2Fsites%2Fdefault%2Ffiles%2F2021-08%2Fwelding-robots-robotics.jpg&f=1&nofb=1&ipt=58b13d73bcafd075210bfcbf4089b1fcb49ad180679e8b04638a6c8e7ba27888&ipo=images"></a></em>
 </p>
 
 # Welding Sequence Analysis
