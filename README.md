@@ -1,6 +1,8 @@
 <p align="center">
   <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="800"><br>
   <em>Source: <a href="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhowtorobot.com%2Fsites%2Fdefault%2Ffiles%2F2021-08%2Fwelding-robots-robotics.jpg&f=1&nofb=1&ipt=58b13d73bcafd075210bfcbf4089b1fcb49ad180679e8b04638a6c8e7ba27888&ipo=images">AZoBuild</a></em>
+  <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="1000"><br>
+  <em>Source: <a href="https://www.azobuild.com/news.aspx?newsID=23579">AZoBuild</a></em>
 </p>
 
 # Welding Sequence Analysis
@@ -17,7 +19,7 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 ## Model
 
 My approach was to implement a Convolutional Autoencoder(CAE) following:
-`Markus Thill, Wolfgang Konen, Hao Wang, Thomas Bäck. [Temporal convolutional autoencoder for unsupervised anomaly detection in time series](https://www.sciencedirect.com/science/article/pii/S1568494621006724?via%3Dihub). Applied Soft Computing 112 (2021), 107751.`
+> Markus Thill, Wolfgang Konen, Hao Wang, Thomas Bäck. [Temporal convolutional autoencoder for unsupervised anomaly detection in time series](https://www.sciencedirect.com/science/article/pii/S1568494621006724?via%3Dihub). Applied Soft Computing 112 (2021), 107751.
 
 The idea is to use one encoder and one decoder with two 1D convolutional layers each.
 ![Industrial Welding Machine](Images/arch.jpg)
