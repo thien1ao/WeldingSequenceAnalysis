@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="600"><br>
-  <em>Source: <a href="https://www.azobuild.com/news.aspx?newsID=23579">AZoBuild</a></em>
+  <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="800"><br>
+  <em>Source: <a href="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhowtorobot.com%2Fsites%2Fdefault%2Ffiles%2F2021-08%2Fwelding-robots-robotics.jpg&f=1&nofb=1&ipt=58b13d73bcafd075210bfcbf4089b1fcb49ad180679e8b04638a6c8e7ba27888&ipo=images">AZoBuild</a></em>
 </p>
 
 # Welding Sequence Analysis
 
 This repository contains code for my university project base on anomaly detection for time series data.
 
-The data set is provided by **Salzgitter Flachstahl GmbH** and consists of the measures of the welding machine, recorded over 14 days (one Parquet file per day). Each file contains 63 signals sampled at 1 kHz, which yields time series measured at in total $1.8 \dot 10^9$ time points or about 300 hours of recording.
+The data set is provided by **Salzgitter Flachstahl GmbH** and consists of the measures of the welding machine, recorded over 14 days (one Parquet file per day). Each file contains 63 signals sampled at 1 kHz, which yields time series measured at in total $1.8 \cdot 10^9$ time points or about 300 hours of recording.
 
 The data contains no labels, so the analysis is fully unsupervised. Anomalies are ranked by the GMM negative log-likelihood and the autoencoder reconstruction error. Detected ones are validated by inspecting the raw signals.
 
