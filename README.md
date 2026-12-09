@@ -27,7 +27,6 @@ Before implementation in order to have a lower computation cost, preprocessing w
 - **Sequence extraction**: Consecutive time intervals during which the `welding ON` signal is active are grouped into individual welding sequences, resulting in 383 sequences.
 - **Standardisation**: Each feature is z-score standardised. Constant features are removed.
 - **Resampling**: Each sequence is resampled to a fixed number of `N_SAMPLES` using linear interpolation.
-- **Dimensionality reduction**: For K-Means clustering and GMM, PCA is applied to retain at least 95\% of the total variance.
 
 Then those sequences are split into training set of 307 (80\%) and validation set of 76 sequences (20\%). Smaller window slpits are not considered.
 
