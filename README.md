@@ -27,13 +27,14 @@ Before implementation in order to have a lower computation cost, preprocessing w
 - **Sequence extraction**: Consecutive time intervals during which the `welding ON` signal is active are grouped into individual welding sequences, resulting in 383 sequences.
 - **Standardisation**: Each feature is z-score standardised. Constant features are removed.
 - **Resampling**: Each sequence is resampled to a fixed number of `N_SAMPLES` using linear interpolation.
-- **Dimensionality reduction**: For K-Means clustering and GMM, PCA is applied to retain at least 95\,\% of the total variance.
+- **Dimensionality reduction**: For K-Means clustering and GMM, PCA is applied to retain at least 95\% of the total variance.
 
-Then those sequences are split into training set of 307 (80\,\%) and validation set of 76 sequences (20\,\%). Smaller window slpits are not considered.
+Then those sequences are split into training set of 307 (80\%) and validation set of 76 sequences (20\%). Smaller window slpits are not considered.
 
 ## Anomaly score
 After training, sequences with high reconstruction errors can be identified as potential anomalies. The anomaly score is calculated as the mean squared error (MSE) between the input and its reconstruction, averaged over all time steps and signal channels for each sequence.
 
 Since the weight initialisation is random, 5 models with different seeds were trained and the scores of the 5 models were averaged to obtain a stable anomaly score. A sequence is flagged as an anomaly if its score exceeds a robust threshold on the log-scores (median + 3 · MAD, i.e. a robust z-score of 3). In addition, the top 5% of the sequences with the highest score are inspected.
 
+## Training Results
 ![Industrial Welding Machine](assets/ae_training.png)
