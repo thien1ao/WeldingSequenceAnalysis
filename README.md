@@ -36,5 +36,5 @@ After training, sequences with high reconstruction errors can be identified as p
 
 Since the weight initialisation is random, 5 models with different seeds were trained and the scores of the 5 models were averaged to obtain a stable anomaly score. A sequence is flagged as an anomaly if its score exceeds a robust threshold on the log-scores (median + 3 · MAD, i.e. a robust z-score of 3). In addition, the top 5% of the sequences with the highest score are inspected.
 
-## Training Results
+## Training and Validation Loss
 ![Industrial Welding Machine](assets/ae_training.png)
