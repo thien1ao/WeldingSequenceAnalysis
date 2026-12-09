@@ -5,3 +5,4 @@ report.ipynb
 main_backup*
 __pycache__/
 .virtual_documents/
+cache/
