@@ -24,7 +24,7 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 ├── requirements.txt
 │
 ├── data/                   # Datasets (not included)
-├── cache/                  # Cached Data
+├── cache/                  # Cached data
 ├── outputs/
 │   ├── models/              # Model checkpoints
 │   └── plots/               # Generated plots
