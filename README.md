@@ -19,6 +19,7 @@ My approach was to implement a Convolutional Autoencoder(CAE) following:
 > Markus Thill, Wolfgang Konen, Hao Wang, Thomas Bäck. [Temporal convolutional autoencoder for unsupervised anomaly detection in time series](https://www.sciencedirect.com/science/article/pii/S1568494621006724?via%3Dihub). Applied Soft Computing 112 (2021), 107751.
 
 The idea is to use one encoder and one decoder with two 1D convolutional layers each.
+
 ![Industrial Welding Machine](Images/arch.jpg)
 
 ## Preprocessing
@@ -57,8 +58,9 @@ Since the weight initialisation is random, 5 models with different seeds were tr
 
 ## Training and Validation Loss
 ![Industrial Welding Machine](assets/results.png)
+
 The training curves show consistent convergence behavior across all 5 random seeds. After approximately 60 epochs, the mean validation loss reaches a plateau at around 0.4, while the training loss continues to decrease. At first glance, this looks like overfitting. However, looking at the median validation loss gives a different picture. The model still performs well on typical validation samples but struggles to reconstruct unusual patterns that are not well represented in the training data.  In other words, the autoencoder is doing exactly what it is supposed to do.
-ßß
+
 ## Results
 ![Industrial Welding Machine](assets/results_seq.png)
 
