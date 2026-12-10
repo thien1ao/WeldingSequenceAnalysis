@@ -1,8 +1,8 @@
+# Welding Sequence Analysis
+
 <p align="center">
   <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="100%"><br>
-</p>
-
-# Welding Sequence Analysis
+</p
 
 This repository contains code for my university project base on anomaly detection for time series data.
 
