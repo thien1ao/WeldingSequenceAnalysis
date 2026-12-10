@@ -38,22 +38,15 @@ Since the weight initialisation is random, 5 models with different seeds were tr
 
 ## Hyperparameters
 
-| Group        | Parameter          |         Value         |
-|--------------|--------------------|:---------------------:|
-| **Data**     | Input length       |         `300`         |
-|              | Train / validation |      `307 / 76`       |
-| **Model**    | Kernel size        |          `5`          |
-|              | Hidden channels    |         `32`          |
-|              | Latent channels    |          `8`          |
-|              | Pooling            |   `2 × MaxPool(2)`    |
-| **Training** | Optimizer          |        AdamW          |
-|              | Learning rate      |        `1e-3`         |
-|              | Weight decay       |        `1e-2`         |
-|              | LR scheduler       |  `ReduceLROnPlateau`  |
-|              | Batch size         |         `32`          |
-|              | Epochs             |         `100`         |
-|              | Loss               |          MSE          |
-|              | Seeds              |          `5`          |
+| Group        | Parameter                | Value               |
+|--------------|--------------------------|:-------------------:|
+| **Model**    | Kernel size              | `5`                 |
+|              | Hidden / latent channels | `32 / 8`            |
+| **Training** | Optimizer                | AdamW               |
+|              | lr / wd                  | `1e-3 / 1e-2`       |
+|              | LR scheduler             | `ReduceLROnPlateau` |
+|              | Batch size / epochs      | `32 / 100`          |
+|              | Loss                     | MSE                 |
 
 
 ## Training and Validation Loss
