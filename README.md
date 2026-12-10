@@ -40,19 +40,19 @@ Since the weight initialisation is random, 5 models with different seeds were tr
 
 | Group        | Parameter                | Value               |
 |--------------|--------------------------|:-------------------:|
-| **Model**    | Kernel size              | `5`                 |
-|              | Hidden / latent channels | `32 / 8`            |
-| **Training** | Optimizer                | AdamW               |
-|              | lr / wd                  | `1e-3 / 1e-2`       |
-|              | LR scheduler             | `ReduceLROnPlateau` |
-|              | Batch size / epochs      | `32 / 100`          |
-|              | Loss                     | MSE                 |
+| **Model**    | Kernel size              |         5           |
+|              | Hidden / latent channels |       32 / 8        |
+| **Training** | Optimizer                |       AdamW         |
+|              | lr / wd                  |     1e-3 / 1e-2     |
+|              | LR scheduler             |  ReduceLROnPlateau  |
+|              | Batch size / epochs      |      32 / 100       |
+|              | Loss                     |        MSE          |
 
 
 ## Training and Validation Loss
 ![Industrial Welding Machine](assets/results.png)
 
-The training curves show consistent convergence behavior across all 5 random seeds. After approximately 60 epochs, the mean validation loss reaches a plateau at around 0.4, while the training loss continues to decrease. At first glance, this looks like overfitting. However, looking at the median validation loss gives a different picture. The model still performs well on typical validation samples but struggles to reconstruct unusual patterns that are not well represented in the training data.  In other words, the autoencoder is doing exactly what it is supposed to do.
+The training curves show consistent convergence across all 5 random seeds. After approximately 60 epochs, the mean validation loss reaches a plateau at around 0.4, while the training loss continues to decrease. At first glance, this looks like overfitting. However, looking at the median validation loss gives a different picture. The model still performs well on typical validation samples but struggles to reconstruct unusual patterns that are not well represented in the training data.  In other words, the autoencoder is doing exactly what it is supposed to do.
 
 ## Results
 ![Industrial Welding Machine](assets/results_seq.png)
