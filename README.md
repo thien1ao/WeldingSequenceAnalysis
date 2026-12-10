@@ -12,6 +12,24 @@ The data contains no labels, so the analysis is fully unsupervised. Anomalies ar
 
 Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part of this repository, as it may not be shared.
 
+## Repository Structure
+
+.
+├── main.py                 # Entry point
+├── config.yaml             # Configuration
+├── data.py                 # Data loading and preprocessing
+├── model.py                # ConvAE architecture
+├── train.py                # Training loop
+├── plot_manager.py         # Visualization and plotting
+├── requirements.txt
+│
+├── data/                   # Datasets (not included)
+├── cache/                  # Cached Data
+├── outputs/
+│   ├── models/              # Model checkpoints
+│   └── plots/               # Generated plots
+│
+└── Images/                  # Images for README
 
 ## Model
 
@@ -36,26 +54,14 @@ After training, sequences with high reconstruction errors can be identified as p
 
 Since the weight initialisation is random, 5 models with different seeds were trained and the scores of the 5 models were averaged to obtain a stable anomaly score. A sequence is flagged as an anomaly if its score exceeds a robust threshold on the log-scores (median + 3 · MAD, i.e. a robust z-score of 3). In addition, the top 5% of the sequences with the highest score are inspected.
 
-## Hyperparameters
-
-| Group        | Parameter                | Value               |
-|--------------|--------------------------|:-------------------:|
-| **Model**    | Kernel size              |         5           |
-|              | Hidden / latent channels |       32 / 8        |
-| **Training** | Optimizer                |       AdamW         |
-|              | lr / wd                  |     1e-3 / 1e-2     |
-|              | LR scheduler             |  ReduceLROnPlateau  |
-|              | Batch size / epochs      |      32 / 100       |
-|              | Loss                     |        MSE          |
-
 
 ## Training and Validation Loss
-![Industrial Welding Machine](assets/results.png)
+![Industrial Welding Machine](outputs/assets/results.png)
 
-The training curves show consistent convergence across all 5 random seeds. After approximately 60 epochs, the mean validation loss reaches a plateau at around 0.4, while the training loss continues to decrease. At first glance, this looks like overfitting. However, looking at the median validation loss gives a different picture. The model still performs well on typical validation samples but struggles to reconstruct unusual patterns that are not well represented in the training data.  In other words, the autoencoder is doing exactly what it is supposed to do.
+The training curves show consistent convergence across all 5 random seeds. After approximately 60 epochs, the mean validation loss reaches a plateau, while the training loss continues to decrease. Despite the large gap between mean validation and training loss, the median validation loss remains close to the training loss. In other words, the model is doing exactly what it is supposed to do.
 
 ## Results
-![Industrial Welding Machine](assets/results_seq.png)
+![Industrial Welding Machine](outputs/assets/results_seq.png)
 
 
 

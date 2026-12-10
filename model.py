@@ -1,19 +1,18 @@
 import torch
 from torch import nn
 import torch.nn.functional as F
-import config
 
 
 class ConvAE(nn.Module):
-    def __init__(self, n_features, latent=config.LATENT, hidden_channels=config.HIDDEN_CHANNELS,
-                 kernel_size=config.KERNEL_SIZE, padding=config.PADDING):
+    def __init__(self, n_features, latent=8, hidden_channels=32, kernel_size=5, padding=None):
         super().__init__()
         self.n_features = n_features
         self.latent = latent
         self.hidden_channels = hidden_channels
         self.kernel_size = kernel_size
+        padding = kernel_size // 2 if padding is None else padding
         self.padding = padding
-        self.config = {k: v for k, v in locals().items() if k != "self"}
+        self.config = {k: v for k, v in locals().items() if k not in ("self", "__class__")}
 
         self.enc1 = nn.Conv1d(n_features, hidden_channels, kernel_size, padding=padding)
         self.enc2 = nn.Conv1d(hidden_channels, latent, kernel_size, padding=padding)
@@ -32,9 +31,6 @@ class ConvAE(nn.Module):
     def forward(self, x):
         return self.decode(self.encode(x), length=x.shape[-1])
 
-    def reconstruct(self, x):
-        return self.forward(x)
-
     def get_config(self):
         return self.config
 
@@ -51,7 +47,10 @@ class ConvAE(nn.Module):
 
     @torch.no_grad()
     def MSE(self, x):
-        """Per-sample reconstruction error, shape (batch,)."""
         self.eval()
-        recon = self(x)
-        return ((x - recon) ** 2).mean((1, 2)).cpu().numpy()
+        return ((x - self(x)) ** 2).mean((1, 2)).cpu().numpy()
+
+    @torch.no_grad()
+    def MSE_feature(self, x):
+        self.eval()
+        return ((self(x) - x)**2).mean(2).cpu().numpy()

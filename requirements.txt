@@ -1,0 +1,9 @@
+numpy
+pandas
+polars>=2.0
+pyarrow
+scikit-learn
+PyYAML
+torch>=2.6
+tqdm
+matplotlib

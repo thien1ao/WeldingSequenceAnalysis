@@ -1,0 +1,25 @@
+data:
+  data_glob: "./data/EV__*.parquet"
+  cache_dir: "cache"
+  ein: "[72_1]S7-Schweißmaschine - Schweißen EIN (M215_0)"
+
+preprocessing:
+  n_samples: 300
+  validation_frac: 0.2
+  random_state: 0
+
+model:
+  latent: 8
+  hidden_channels: 32
+  kernel_size: 5
+  padding: 2
+
+training:
+  epochs: 100
+  lr: 0.001
+  batch_size: 32
+  weight_decay: 0.001
+  seeds: 5
+  output_dir: "models"
+  factor: 0.5
+  patience: 5

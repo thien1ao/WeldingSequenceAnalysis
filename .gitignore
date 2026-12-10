@@ -6,3 +6,5 @@ main_backup*
 __pycache__/
 .virtual_documents/
 cache/
+main.ipynb
+.vscode/settings.json
