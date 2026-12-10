@@ -14,6 +14,7 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 
 ## Repository Structure
 
+```text
 .
 ├── main.py                 # Entry point
 ├── config.yaml             # Configuration
@@ -30,6 +31,7 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 │   └── plots/               # Generated plots
 │
 └── Images/                  # Images for README
+```
 
 ## Model
 
