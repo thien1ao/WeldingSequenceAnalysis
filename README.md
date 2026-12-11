@@ -56,9 +56,9 @@ Before implementation in order to have a lower computation cost, preprocessing w
 Then those sequences are split into training set of 307 (80\%) and validation set of 76 sequences (20\%). Smaller window slpits are not considered.
 
 ## Anomaly score
-After training, sequences with high reconstruction errors can be identified as potential anomalies. The anomaly score is calculated as the mean squared error (MSE) between the input and its reconstruction, averaged over all time steps and signal channels for each sequence.
+After training, sequences with high reconstruction errors can be identified as potential anomalies. The anomaly score is calculated as the mean squared error (MSE) between the input and models reconstruction.
 
-Since the weight initialisation is random, 5 models with different seeds were trained and the scores of the 5 models were averaged to obtain a stable anomaly score. A sequence is flagged as an anomaly if its score exceeds a robust threshold on the log-scores (median + 3 · MAD, i.e. a robust z-score of 3). In addition, the top 5% of the sequences with the highest score are inspected.
+To obtain stabilty, the model was trined with 5 different random seeds. A sequence is flagged as an anomaly if its score exceeds a robust threshold on the log-scores (median + 3 · MAD, i.e. a robust z-score of 3). In addition, the top 5% of the sequences with the highest score are inspected.
 
 
 ## Training and Validation Loss
