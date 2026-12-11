@@ -27,10 +27,10 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 ├── data/                   # Datasets (not included)
 ├── cache/                  # Cached data
 ├── outputs/
-│   ├── models/              # Model checkpoints
-│   └── plots/               # Generated plots
+│   ├── models/             # Model checkpoints
+│   └── plots/              # Generated plots
 │
-└── Images/                  # Images for README
+└── Images/                 # Images for README
 ```
 
 ## Model
@@ -41,6 +41,10 @@ My approach was to implement a Convolutional Autoencoder(CAE) following:
 The idea is to use one encoder and one decoder with two 1D convolutional layers each.
 
 ![Industrial Welding Machine](Images/arch.jpg)
+
+## Hyperparameters
+
+For hyperparameter, please refer to `config.yaml`.
 
 ## Preprocessing
 
