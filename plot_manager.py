@@ -48,9 +48,3 @@ def plot_anomalies(signals, anom_ids, normal_ids, worst, features, ncols=3, path
     fig.tight_layout()
     save(fig, path, show)
     return fig
-
-
-        
-        
-    
-    
