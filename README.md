@@ -74,7 +74,7 @@ The training curves show consistent convergence across all 5 random seeds. After
 - Evaluation on synthetically augmented data (Rotation, Scaling, Slicing, etc.).
 - Per-channel reconstruction error to detect most contributing features.
 - Benchmarking against other models (Isolation Forest, LSTM Autoencoder, GMM, PCA, etc.).
-- Hyperparamer optimisation
+- Hyperparamer optimization
 
 
 
