@@ -71,16 +71,10 @@ The training curves show consistent convergence across all 5 random seeds. After
 
 ## Further Work
 
-- Model evaluation on synthetic augmented data.
-- Validation of the detected anomalies together with process experts to obtain at least a small labelled set (precision@k).
-- Per-channel reconstruction error to identify which signals are responsible for an anomaly.
-- Keeping the original sequence length as an additional feature, since resampling to `N_SAMPLES` removes duration information.
-- Sliding-window training to detect short, local anomalies inside long sequences.
-- Comparison with baselines such as Isolation Forest, LSTM-Autoencoder or a GMM on the latent space.
-- Hyperparameter search (e.g. latent size, `N_SAMPLES`) and an ablation study.
-- Extension of the dataset beyond 14 days to check the stability of the model over time.
-- Online / near real-time anomaly detection on the running machine.
-
+- Evaluation on synthetically augmented data (Rotation, Scaling, Slicing, etc.).
+- Per-channel reconstruction error to detect most contributing features.
+- Benchmarking against other models (Isolation Forest, LSTM Autoencoder, GMM, PCA, etc.).
+- Hyperparamer optimisation
 
 
 
