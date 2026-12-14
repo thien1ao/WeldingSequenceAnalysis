@@ -42,9 +42,7 @@ My approach was to implement a 1D-Convolutional Autoencoder(CAE) inspired by:
 
 The idea is to use one encoder and one decoder with two 1D convolutional layers each.
 
-<p align="center">
-  <img src="Images/conv_ae_architecture.png" alt="ConvAE architecture" width="80%">
-</p>
+![Curves](Images/conv_ae_architecture.png)
 
 ## Preprocessing
 
@@ -60,7 +58,7 @@ Then those sequences are split into training (80\%) and validation (20\%) sets.
 For a welding sequence $X \in \mathbb{R}^{F \times N}$ ($F$ features, $N$ time steps) and its reconstruction $\hat{X}$, the reconstruction error of a single model is:
 
 $$
-\text{MSE}(X) = \frac{1}{F \cdot N} \sum_{f=1}^{F} \sum_{t=1}^{N} \left(X_{f,t} - \hat{X}_{f,t}\right)^2
+\text{MSE}(X) = \frac{1}{F \cdot N} \sum_{i=1}^{F} \sum_{j=1}^{N} \left(X_{i,j} - \hat{X}_{i,j}\right)^2
 $$
 
 To reduce the influence of random weight initialisation, 5 models with different seeds are trained and their errors are averaged:
@@ -72,7 +70,7 @@ $$
 Since the scores are strongly right-skewed, they are compared on a log scale using a robust z-score:
 
 $$
-z(X) = \frac{\log s(X) - \operatorname{median}(\log s)}{1.4826 \cdot \operatorname{MAD}(\log s)}
+z(X) = \frac{\log s(X) - \mathrm{median}(\log s)}{1.4826 \cdot \mathrm{MAD}(\log s)}
 $$
 
 The decision rule is:
@@ -85,15 +83,6 @@ $$
 
 ![Curves](assets/curves.png)
 
-
-The training curves show consistent convergence across all 5 random seeds. After approximately 60 epochs, the mean validation loss reaches a plateau, while the training loss continues to decrease. Despite the large gap between mean validation and training loss, the median validation loss remains close to the training loss. In other words, the model is doing exactly what it is supposed to do.
-
 ## Results
+
 ![Results](assets/signals_N600_latent4.png)
-
-## Further Work
-
-- Evaluation on synthetically augmented data (Rotation, Scaling, Slicing, etc.).
-- Per-channel reconstruction error to detect most contributing features.
-- Benchmarking against other models (Isolation Forest, LSTM Autoencoder, GMM, PCA, etc.).
-- Hyperparamer optimization
