@@ -1,11 +1,15 @@
 data/
+cache/
+
+outputs/
+multirun/
+
+presentation/
+
 .ipynb_checkpoints/
-report.pdf
-report.ipynb
-main_backup*
 __pycache__/
 .virtual_documents/
-cache/
-main.ipynb
-.vscode/settings.json
 .vscode/
+# Hydra run logs
+outputs/
+multirun/

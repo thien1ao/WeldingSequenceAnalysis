@@ -1,20 +1,18 @@
-from pathlib import Path
-import yaml
+import hydra
+from omegaconf import DictConfig, OmegaConf
+
 import train
-from plot_manager import plot_curves
-
-ROOT = Path(__file__).parent
+from plot_manager import plot_all
 
 
-def load_config(path=ROOT / "config.yaml"):
-    with open(path, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+@hydra.main(config_path=".", config_name="config", version_base="1.3")
+def main(cfg: DictConfig):
+    cfg = OmegaConf.to_container(cfg, resolve=True)
 
-
-def main():
-    cfg = load_config()
-    results = train.run(cfg)
-    plot_curves(results, path=ROOT/ "assets" / "results.png")
+    if cfg["mode"] in ("train", "all"):
+        train.run(cfg)
+    if cfg["mode"] in ("plot", "all"):
+        plot_all(cfg, show=cfg["show"])
 
 
 if __name__ == "__main__":

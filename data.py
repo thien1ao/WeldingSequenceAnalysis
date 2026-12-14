@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 import glob
 
@@ -7,6 +8,8 @@ import torch
 import pandas as pd
 import polars as pl
 from sklearn.preprocessing import StandardScaler
+
+ROOT = Path(__file__).parent
 
 
 def numeric_features(schema, EIN):
@@ -95,7 +98,7 @@ def build_dataset(data_cfg, pp_cfg):
     N = pp_cfg["n_samples"]
     cache_path = Path(data_cfg["cache_dir"]) / f"X_N{N}.parquet"
 
-    if cache_path.exits():
+    if cache_path.exists():
         df = pd.read_parquet(cache_path)
         features = list(dict.fromkeys(c.rsplit("_t_", 1)[0] for c in df.columns))
         return df, features
@@ -119,12 +122,13 @@ def conv_ae_preprocess(df, features, N, validation_frac, seed):
     df_np = df.to_numpy(dtype=float)
     data = df_np.reshape(df_np.shape[0], len(features), N)
 
-    perm = np.random.default_rng(seed).permutation(df_np.shape[-1])
-    n_val = int(validation_frac * df_np.shape[-1])
+    perm = np.random.default_rng(seed).permutation(df_np.shape[0])
+    n_val = int(validation_frac * df_np.shape[0])
     train_idx, val_idx = perm[n_val:], perm[:n_val]
 
     mu = data[train_idx].mean((0, 2), keepdims=True)
-    sigma = data[train_idx].std((0, 2), keepdims=True) + 1e-8
+    sigma = data[train_idx].std((0, 2), keepdims=True)
+    sigma = np.where(sigma < 1e-6, 1.0, sigma)
 
     X = torch.tensor((data - mu) / sigma, dtype=torch.float32)
     X_train, X_val = X[train_idx], X[val_idx]

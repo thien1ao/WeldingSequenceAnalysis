@@ -1,10 +1,6 @@
 from pathlib import Path
-import glob
-import pandas as pd
-import polars as pl
 import numpy as np
 import torch
-import yaml
 import json
 from tqdm import tqdm
 
@@ -24,6 +20,7 @@ def train(X_train, X_val, model_cfg, train_cfg, seed, device):
 
     hist = {"train": [], "val": [], "val_median": []}
     bar = tqdm(range(train_cfg["epochs"]), desc=f"seed {seed}", unit="ep")
+
     for epoch in bar:
         model.train()
         total = 0.0
@@ -53,7 +50,7 @@ def run(cfg):
     assert pp_cfg["n_samples"] % 4 == 0
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    out_dir = ROOT / train_cfg["output_dir"]
+    out_dir = ROOT / train_cfg["output_dir"] / f"N_{pp_cfg['n_samples']}" / f"models_latent{model_cfg['latent']}"
     out_dir.mkdir(parents=True, exist_ok=True) 
 
     df, features = data.build_dataset(data_cfg, pp_cfg)
@@ -72,3 +69,5 @@ def run(cfg):
 
     with open(out_dir / "history.json", "w") as f:
         json.dump(results, f)
+
+    return results
