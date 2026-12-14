@@ -55,7 +55,7 @@ Then those sequences are split into training (80\%) and validation (20\%) sets.
 
 ## Detection Strategy
 
-For a welding sequence $X \in \mathbb{R}^{F \times N}$ ($F$ features, $N$ time steps) and its reconstruction $\hat{X}$, the reconstruction error of a single model is:
+Given an input sequence $X \in \mathbb{R}^{F \times N}$ ($F$ features, $N$ time steps) and its reconstruction $\hat{X}$, the error is measured:
 
 $$
 \text{MSE}(X) = \frac{1}{F \cdot N} \sum_{i=1}^{F} \sum_{j=1}^{N} \left(X_{i,j} - \hat{X}_{i,j}\right)^2
@@ -67,7 +67,7 @@ $$
 s(X) = \frac{1}{5} \sum_{k=1}^{5} \text{MSE}_k(X)
 $$
 
-Since the scores are strongly right-skewed, they are compared on a log scale using a robust z-score:
+Since the scores are strongly right-skewed, a robust Z-score is applied based on $\log(s)$:
 
 $$
 z(X) = \frac{\log s(X) - \mathrm{median}(\log s)}{1.4826 \cdot \mathrm{MAD}(\log s)}
