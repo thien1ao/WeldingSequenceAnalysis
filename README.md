@@ -39,7 +39,6 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 
 All hyperparameters are in `config.yaml` and managed with [https://hydra.cc/]{Hydra}.
 
-
 ## Model
 
 My approach was to implement a 1D-Convolutional Autoencoder(CAE) inspired by:
@@ -94,7 +93,15 @@ $$
 
 ![Curves](assets/curves.png)
 
-All configuration were trained with
+I started with `N=300` samples and a `latent=8`. To investigate the effect of the bottleneck, I first reduced the latent dimension to 4 while keeping N unchanged. As expected, the tighter bottleneck increased the reconstruction error (0.21 --> 0.30).
+
+Next, I increased the latent dimension to 16. The MSE dropped to 0.15, but the mean reconstruction error increased 1.2 --> 1.9 and varied strongly across seeds. This suggests that a larger bottleneck allows the model to fit the training data more closely, but also leads to less stable behaviour.
+
+I repeated the experiments with `N=600` and `N=1200` samples. The results showed that, for `latent=4`, the sample size had almost no influence on the training and median validation MSE.
+
+For the final configuration, I chose N=600 and latent=4. The smaller bottleneck forces the model to learn only the dominant patterns, while maintaining stable results. At the same time, `N=600` preserves more temporal detail without affecting computational cost.
+
+> I didn't experiment much with the number of epochs and the batch size because curves already converge within 100 epochs and the dataset is small (307 / 32 $\approx$ 10 batches/epoch), so training is fast and stable.
 
 ## Results
 
