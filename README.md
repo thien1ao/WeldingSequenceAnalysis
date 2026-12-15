@@ -35,10 +35,6 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 ├── Images/                            # README Images
 ```
 
-## Configuration
-
-All hyperparameters are in `config.yaml` and managed with [Hydra](https://hydra.cc/).
-
 ## Model
 
 My approach was to implement a 1D-Convolutional Autoencoder(CAE) inspired by:
