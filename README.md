@@ -26,14 +26,19 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 ├── data/                              # Parquet files EV__*.parquet (not included)
 ├── cache/                            
 ├── models/
-│   └── N_{300,600,1200}/
-│       └── models_latent{4,8,16}/
-│           ├── conv_ae_seed{0-4}.pt   # Model checkpoints
+│   └── N_*/
+│       └── models_latent*/
+│           ├── conv_ae_seed*.pt       # Model checkpoints
 │           ├── history.json           # Train/val loss params
 │           └── preprocessing.npz      # Standardisation params
 ├── assets/                            
 ├── Images/                            # README Images
 ```
+
+## Configuration
+
+All hyperparameters are in `config.yaml` and managed with [https://hydra.cc/]{Hydra}.
+
 
 ## Model
 
@@ -55,7 +60,7 @@ Then those sequences are split into training (80\%) and validation (20\%) sets.
 
 ## Detection Strategy
 
-Given an input sequence $X \in \mathbb{R}^{F \times N}$ ($F$ features, $N$ time steps) and its reconstruction $\hat{X}$, the error is measured:
+Given an input sequence $X \in \mathbb{R}^{F \times N}$ ($F$ features, $N$ time steps) and its reconstruction $\hat{X}$, then the error is measured:
 
 $$
 \text{MSE}(X) = \frac{1}{F \cdot N} \sum_{i=1}^{F} \sum_{j=1}^{N} \left(X_{i,j} - \hat{X}_{i,j}\right)^2
@@ -67,7 +72,13 @@ $$
 s(X) = \frac{1}{5} \sum_{k=1}^{5} \text{MSE}_k(X)
 $$
 
-Since the scores are strongly right-skewed, a robust Z-score is applied based on $\log(s)$:
+Resulting scores are strongly right-skewed $\implies$ robust Z-score is applied$:
+
+<details>
+<summary>Show Distribution</summary>
+
+![Model Architecture](assets/scores_N600_latent4.png)
+</details>
 
 $$
 z(X) = \frac{\log s(X) - \mathrm{median}(\log s)}{1.4826 \cdot \mathrm{MAD}(\log s)}
@@ -82,6 +93,8 @@ $$
 ## Training and Validation Loss
 
 ![Curves](assets/curves.png)
+
+All configuration were trained with
 
 ## Results
 
