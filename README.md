@@ -72,10 +72,10 @@ $$
 s(X) = \frac{1}{5} \sum_{k=1}^{5} \text{MSE}_k(X)
 $$
 
-Resulting scores are strongly right-skewed $\implies$ robust Z-score is applied$:
+Resulting scores are strongly right-skewed. Therefore to reduce skew; calculate robust z-scores on log-transformed errors: 
 
 <details>
-<summary>Show Distribution</summary>
+<summary>Score Distribution</summary>
 
 ![Model Architecture](assets/scores_N600_latent4.png)
 </details>
