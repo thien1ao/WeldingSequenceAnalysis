@@ -37,7 +37,7 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 
 ## Configuration
 
-All hyperparameters are in `config.yaml` and managed with [https://hydra.cc/]{Hydra}.
+All hyperparameters are in `config.yaml` and managed with [Hydra](https://hydra.cc/)..
 
 ## Model
 
@@ -95,7 +95,7 @@ $$
 
 I started with `N=300` samples and a `latent=8`. To investigate the effect of the bottleneck, I first reduced the latent dimension to 4 while keeping N unchanged. As expected, the tighter bottleneck increased the reconstruction error (0.21 --> 0.30).
 
-Next, I increased the latent dimension to 16. The MSE dropped to 0.15, but the mean reconstruction error increased 1.2 --> 1.9 and varied strongly across seeds. This suggests that a larger bottleneck allows the model to fit the training data more closely, but also leads to less stable behaviour.
+Next, I increased the latent dimension to 16. The MSE dropped to 0.15, but the mean reconstruction error increased (1.2 --> 1.9) and varied strongly across seeds. This suggests that a larger bottleneck allows the model to fit the training data more closely, but also leads to less stable behaviour.
 
 I repeated the experiments with `N=600` and `N=1200` samples. The results showed that, for `latent=4`, the sample size had almost no influence on the training and median validation MSE.
 
@@ -106,3 +106,21 @@ For the final configuration, I chose N=600 and latent=4. The smaller bottleneck 
 ## Results
 
 ![Results](assets/signals_N600_latent4.png)
+
+Most flagged sequences are grouped together and represent changes in operating conditions: the dominant signal is shifted by a constant offset. Only seq 212–214 don't follow this pattern. Here, the z-score increases steadily (3.0 --> 4.3 --> 5.5) which points to a gradual drift that builds up over three consecutive welds rather than a sudden change in settings.
+
+> seq 159 (z=2.9) is a borderline just below the threshold and is included only for comparison. 
+
+## Further Work
+
+- **Training on cleaned data:** Remove flagged sequences and evaluate models reconstruction quality.
+
+- **Data augmentation:** Experiment with time-series augmentation techniques (scaling, shifting, rotation).
+
+- **Baseline comparison:** Benchmark against other methods (Isolation Forest, PCA, LSTM Autoencoder).
+
+- **Feature engineering:** Include sequence duration as an additional feature.
+
+
+
+
