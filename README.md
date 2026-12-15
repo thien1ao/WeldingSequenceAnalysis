@@ -37,7 +37,7 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 
 ## Configuration
 
-All hyperparameters are in `config.yaml` and managed with [Hydra](https://hydra.cc/)..
+All hyperparameters are in `config.yaml` and managed with [Hydra](https://hydra.cc/).
 
 ## Model
 
