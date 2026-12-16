@@ -1,4 +1,4 @@
-# Welding Sequence Analysis
+# Welding Sequence Anomaly Detection
 
 <p align="center">
   <img src="Images/welding.jpg" alt="Industrial Welding Machine" width="100%"><br>
