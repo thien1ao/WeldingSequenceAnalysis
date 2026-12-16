@@ -105,8 +105,6 @@ For the final configuration, I chose N=600 and latent=4. The smaller bottleneck 
 
 Most flagged sequences are grouped together and represent changes in operating conditions: the dominant signal is shifted by a constant offset. Only seq 212–214 don't follow this pattern. Here, the z-score increases steadily (3.0 --> 4.3 --> 5.5) which points to a gradual drift that builds up over three consecutive welds rather than a sudden change in settings.
 
-> seq 159 (z=2.9) is a borderline just below the threshold and is included only for comparison. 
-
 ## Further Work
 
 - **Training on cleaned data:** Remove flagged sequences and evaluate models reconstruction quality.
