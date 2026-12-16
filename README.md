@@ -23,13 +23,13 @@ Note that the dataset was provided by Salzgitter Flachstahl GmbH and is not part
 ├── plot_manager.py                    # Visualisation
 ├── requirements.txt
 │
-├── data/                              # Parquet files EV__*.parquet (not included)
+├── data/                              # Parquet files (not included)
 ├── cache/                            
 ├── models/
 │   └── N_*/
 │       └── models_latent*/
 │           ├── conv_ae_seed*.pt       # Model checkpoints
-│           ├── history.json           # Train/val loss params
+│           ├── history.json           # Train/val params
 │           └── preprocessing.npz      # Standardisation params
 ├── assets/                            
 ├── Images/                            # README Images
